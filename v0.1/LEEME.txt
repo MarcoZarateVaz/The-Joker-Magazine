@@ -1,0 +1,12 @@
+THE JOKER MAGAZINE - Mockup (version de diseno)
+
+Como abrirlo:
+1. Descomprime este zip.
+2. Haz doble clic en index.html. Se abre en tu navegador (Chrome, Safari, Edge...).
+3. Necesitas internet solo para cargar las tipografias.
+
+Contenido:
+- index.html : todo el mockup (diseno, animaciones y datos de ejemplo) en un solo archivo.
+
+Nota: las noticias son de ejemplo. La version real (PWA con IAs gratuitas
+y actualizacion diaria a las 3:00 PM hora de Georgia) aun esta por construir.

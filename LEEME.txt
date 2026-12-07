@@ -1,0 +1,21 @@
+THE JOKER MAGAZINE · v0.2 "Carnaval de medianoche"
+
+Como abrirlo:
+- Rapido: doble clic en index.html (funciona todo menos instalarla como app).
+- Como PWA de verdad (instalable y offline): abre una terminal en esta carpeta y ejecuta
+      python servir.py
+  Se abre http://localhost:8341 . Pulsa "Install app" (o el icono de instalar de Chrome/Edge).
+  Desde el movil en la misma Wi-Fi: http://<IP-de-tu-PC>:8341 (la consola te la muestra).
+
+Que hay nuevo:
+- Telon de teatro que se abre al entrar (una vez por sesion; clic para saltarlo).
+- Mastil "THE JOKER" con letras 3D que caen y bailan al pasar el raton.
+- Carta del Joker holografica: el brillo arcoiris sigue al raton (o la inclinacion del movil). Al voltearla, confeti.
+- Fondo vivo: palos de baraja flotando con paralaje, grano de pelicula y un foco que sigue al cursor.
+- Dos cintas de titulares cruzadas, fichas de casino como contadores, boton "Wild card" que elige una noticia al azar.
+- Secciones con rayos de circo girando, barra de progreso y confeti al terminar.
+- Palabras como boletos "ADMIT ONE", quiz con cartas que giran y "Full house".
+- Sonidos opcionales (boton Sound). Respeta "reducir movimiento" del sistema.
+
+Archivos: index.html (la app), manifest.webmanifest + sw.js (PWA/offline), icons/, servir.py (servidor local).
+Nota: las noticias siguen siendo de ejemplo.

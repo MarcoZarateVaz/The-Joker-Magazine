@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Joker Magazine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@500;600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE loud, playful, a magazine that behaves like a card game
+   IDEA a deck of playing cards: the Joker is the cover, every section is a suit, every story a card you swipe and flip
+   PICTURE a giant tilting Joker card that flips to reveal the story of the day, then a fanned deck of six section cards
+   COLOUR night table #0b0b0f, white cards, joker red #ff2d2d, yellow #ffd60a, one loud colour per section
+   TYPE Anton for mastheads and big numbers + Inter Tight headlines + Inter reading
+   LAYOUT laptop: masthead left, Joker right, ticker, deck; phone: masthead, Joker, ticker, deck; section view = full colour table with a swipe stack */
+:root{color-scheme:dark;--bg:#0b0b0f;--ink:#f5f5f2;--mute:#9a9aa3;--card:#ffffff;--cink:#121214;--red:#ff2d2d;--yel:#ffd60a;--line:#24242b}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+a{color:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.view{display:none;min-height:100%;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.view.on{display:block}
+.disp{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:.92;letter-spacing:.005em;text-transform:uppercase;margin:0}
+/* home */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:center;padding-top:max(22px,env(safe-area-inset-top,0px));padding-bottom:18px}
+.mast .disp{font-size:clamp(64px,13vw,170px)}
+.mast .disp span{color:var(--red)}
+.mag{display:flex;align-items:center;gap:12px;margin-top:10px;font:800 clamp(18px,2.4vw,26px) "Inter Tight",sans-serif}
+.mag i{flex:1;height:3px;background:var(--yel)}
+.date{margin-top:18px;color:var(--mute);font-size:15px}
+.date b{color:var(--ink);font-weight:600}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.stat{border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;min-width:120px}
+.stat b{display:block;font:400 30px/1 Anton,sans-serif}
+.stat span{font-size:13px;color:var(--mute)}
+.bar{height:6px;border-radius:3px;background:var(--line);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--yel);width:0;transition:width .5s}
+.sample{font-size:13px;color:var(--mute);margin-top:14px}
+.jstage{perspective:1100px;display:grid;place-items:center;padding:10px 0}
+.joker{width:min(78vw,330px);aspect-ratio:5/7;position:relative;transform-style:preserve-3d;transition:transform .12s ease-out;cursor:pointer}
+.joker .flip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.joker.open .flip{transform:rotateY(180deg)}
+.jf,.jb{position:absolute;inset:0;border-radius:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.08)}
+.jf{background:var(--card)}
+.jf svg{width:100%;height:100%;display:block}
+.glare{position:absolute;inset:0;border-radius:22px;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.55),transparent 45%);mix-blend-mode:soft-light}
+.jb{transform:rotateY(180deg);background:var(--red);color:#fff;padding:22px;display:flex;flex-direction:column;gap:10px}
+.jb small{font:800 13px "Inter Tight",sans-serif;opacity:.85}
+.jb h2{font:800 clamp(22px,2.6vw,28px)/1.1 "Inter Tight",sans-serif;margin:0;text-wrap:balance}
+.jb ol{margin:auto 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.jb ol button{display:flex;gap:10px;align-items:baseline;text-align:left;width:100%;padding:8px 0;border-top:1px solid rgba(255,255,255,.3);font-size:14px;font-weight:600;line-height:1.3}
+.jb ol b{font:400 22px Anton,sans-serif;color:var(--yel)}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:24px;background:var(--yel);color:#111;font-weight:700;font-size:15px;text-decoration:none}
+.hint{font-size:13px;color:var(--mute);text-align:center;margin-top:12px}
+.ticker{background:var(--yel);color:#111;overflow:hidden;white-space:nowrap;border-block:3px solid #111;margin-top:16px}
+.ticker .tr{display:inline-flex;gap:0;animation:tick 60s linear infinite}
+.ticker:hover .tr{animation-play-state:paused}
+.ticker span{padding:12px 22px;font:800 16px "Inter Tight",sans-serif;display:inline-flex;gap:10px;align-items:center}
+.ticker span::after{content:"";width:10px;height:10px;background:#111;transform:rotate(45deg);margin-left:22px}
+@keyframes tick{to{transform:translateX(-50%)}}
+.deckhead{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;padding-top:34px}
+.deckhead h2{font-size:clamp(40px,6vw,64px)}
+.deckhead p{margin:6px 0 0;color:var(--mute)}
+.ghost{min-height:46px;padding:0 18px;border-radius:24px;border:1.5px solid var(--line);font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:8px}
+.ghost:hover{border-color:var(--ink)}
+.fan{position:relative;height:clamp(250px,34vw,360px);margin:18px auto 0;max-width:900px}
+.sc{position:absolute;left:50%;bottom:0;width:clamp(108px,15vw,170px);aspect-ratio:5/7;margin-left:calc(clamp(108px,15vw,170px)/-2);transform-origin:50% 120%;transform:translateX(var(--x)) rotate(var(--a));transition:transform .55s cubic-bezier(.2,.9,.25,1.2);border-radius:14px;background:var(--c);color:var(--t);padding:10px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;box-shadow:0 18px 30px -12px rgba(0,0,0,.8),0 0 0 3px #fff inset}
+.sc:hover,.sc:focus-visible{transform:translateX(var(--x)) rotate(var(--a)) translateY(-26px) scale(1.04);z-index:9}
+.sc svg{width:44%;height:auto}
+.sc b{font:400 clamp(17px,2.2vw,24px)/1 Anton,sans-serif;text-transform:uppercase}
+.sc small{font-size:11px;font-weight:600;opacity:.8;line-height:1.25}
+.sc .rd{position:absolute;top:8px;right:10px;font:400 15px Anton,sans-serif}
+@media(prefers-reduced-motion:no-preference){.fan.deal .sc{animation:deal .7s cubic-bezier(.2,.9,.25,1.15) both;animation-delay:calc(var(--i)*90ms)}}
+@keyframes deal{from{transform:translateY(260px) rotate(0) scale(.7);opacity:0}}
+/* section */
+#v-sec{background:var(--c);color:var(--t);transition:background .4s}
+.shead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:max(14px,env(safe-area-inset-top,0px))}
+.back{min-height:46px;padding:0 16px;border-radius:24px;background:rgba(0,0,0,.18);font-weight:700;font-size:15px}
+.count{font:400 26px Anton,sans-serif}
+.stitle{display:flex;align-items:end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:10px}
+.stitle .disp{font-size:clamp(52px,10vw,110px)}
+.ai{display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,.2);border-radius:20px;padding:7px 14px;font-size:14px;font-weight:700;margin-bottom:8px}
+.table{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:28px;align-items:center;margin-top:20px}
+.stack{position:relative;height:clamp(400px,calc(100svh - 370px),560px);max-width:420px;width:100%;margin:0 auto;perspective:1400px}
+.card{position:absolute;inset:0;touch-action:pan-y;user-select:none;-webkit-user-select:none;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.card.drag{transition:none}
+.card .in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.card.flipped .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:0 26px 50px -18px rgba(0,0,0,.6);display:flex;flex-direction:column}
+.front{background:var(--card);color:var(--cink);padding:20px 22px 18px}
+.corner{display:flex;align-items:center;gap:8px;color:var(--cc)}
+.corner b{font:400 40px/1 Anton,sans-serif}
+.corner svg{width:26px;height:26px}
+.corner small{margin-left:auto;font-weight:700;font-size:13px;color:#666}
+.front h3{font:800 clamp(23px,3.2vw,28px)/1.1 "Inter Tight",sans-serif;margin:16px 0 0;text-wrap:balance;letter-spacing:-.01em}
+.front p{margin:12px 0 0;font-size:17px;line-height:1.55}
+.w{background:#ffe14d;color:#111;border-bottom:3px solid var(--cc);padding:0 4px;border-radius:4px;font-weight:700}
+.art{flex:1;display:grid;place-items:center;color:var(--cc);min-height:0;position:relative}
+.art svg{width:min(46%,150px);height:auto;max-height:100%;filter:drop-shadow(6px 8px 0 #111)}
+.art::before{content:"";position:absolute;width:min(62%,200px);aspect-ratio:1;border-radius:50%;border:3px dashed #e4e4e4}
+.art svg{position:relative}
+.front .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:12px;border-top:1.5px dashed #ddd;font-size:13px;color:#666}
+.front .foot svg{width:22px;height:22px;color:var(--cc);transform:rotate(180deg)}
+.backf{background:#111;color:#fff;transform:rotateY(180deg);padding:22px}
+.backf .pat{position:absolute;inset:0;opacity:.12;color:var(--cc)}
+.backf>*{position:relative}
+.backf small{font:800 13px "Inter Tight",sans-serif;color:var(--cc)}
+.backf h4{font:800 24px/1.15 "Inter Tight",sans-serif;margin:6px 0 0}
+.backf p{margin:10px 0 0;font-size:16px}
+.backf .acts{margin-top:auto;display:grid;gap:10px}
+.src{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:26px;background:var(--cc);color:var(--ct);font-weight:800;text-decoration:none;font-size:16px}
+.lsn{min-height:46px;border-radius:24px;border:1.5px solid #444;font-weight:700}
+.done{position:absolute;inset:0;border-radius:22px;border:3px dashed currentColor;display:grid;place-items:center;align-content:center;gap:14px;text-align:center;padding:24px}
+.done .disp{font-size:56px}
+.side h4{font:400 28px Anton,sans-serif;text-transform:uppercase;margin:0}
+.side ol{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.side li button{display:flex;gap:10px;width:100%;text-align:left;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.12);font-size:14px;font-weight:600;line-height:1.3;align-items:baseline}
+.side li button.cur{background:rgba(0,0,0,.32)}
+.side li b{font:400 20px Anton,sans-serif}
+.side li.r button{opacity:.6}
+.ctrl{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:22px}
+.rb{width:58px;height:58px;border-radius:50%;background:rgba(0,0,0,.2);display:grid;place-items:center;font-size:22px;font-weight:800}
+.rb.big{width:auto;padding:0 26px;border-radius:30px;background:#111;color:#fff;font-size:16px}
+.tip{text-align:center;font-size:13px;margin-top:12px;opacity:.75}
+/* words + quiz */
+.ph{padding-top:max(24px,env(safe-area-inset-top,0px))}
+.ph .disp{font-size:clamp(56px,10vw,110px)}
+.ph p{color:var(--mute);margin:8px 0 0}
+.ph h3{font:400 30px Anton,sans-serif;text-transform:uppercase;margin:34px 0 0}
+.hand{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:14px;margin-top:14px}
+.wc{background:var(--card);color:var(--cink);border-radius:16px;padding:16px;text-align:left;border-top:8px solid var(--c);transition:transform .25s}
+.wc:hover{transform:translateY(-6px) rotate(-1deg)}
+.wc b{display:block;font:800 24px "Inter Tight",sans-serif}
+.wc span{color:#555;font-size:14px}
+.wc p{margin:8px 0 0;font-size:14px;color:#333}
+.empty{border:2px dashed var(--line);border-radius:16px;padding:20px;color:var(--mute);margin-top:14px}
+.q{background:#16161c;border-radius:20px;padding:20px;margin-top:16px}
+.q small{color:var(--mute)}
+.q h4{font:800 22px/1.2 "Inter Tight",sans-serif;margin:4px 0 0}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.opt{min-height:110px;border-radius:14px;background:var(--card);color:var(--cink);padding:12px;text-align:left;font-weight:600;font-size:15px;line-height:1.3;transition:transform .3s;display:flex;flex-direction:column;justify-content:space-between}
+.opt i{font:400 22px Anton,sans-serif;font-style:normal;color:var(--red)}
+.opt:hover:not(:disabled){transform:translateY(-6px)}
+.opt.ok{background:#16c172;color:#062}
+.opt.no{background:#3a1515;color:#ff9a9a}
+.opt:disabled{cursor:default}
+.score{font:400 36px Anton,sans-serif;text-transform:uppercase;margin-top:18px;color:var(--yel)}
+/* nav + sheet */
+.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;gap:4px;background:rgba(18,18,22,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #2c2c34;border-radius:30px;padding:5px}
+.tab{min-height:48px;padding:0 18px;border-radius:24px;font-weight:700;font-size:14px;color:var(--mute);display:flex;align-items:center;gap:6px;color:#bbb}
+.tab[aria-selected=true]{background:var(--yel);color:#111}
+.badge{background:var(--red);color:#fff;border-radius:10px;font-size:11px;padding:1px 6px}
+.sheet{position:fixed;inset:0;z-index:50;display:none;align-items:end;justify-content:center;background:rgba(0,0,0,.6)}
+.sheet.on{display:flex}
+.sheet .box{background:var(--card);color:var(--cink);width:100%;max-width:560px;border-radius:24px 24px 0 0;padding:24px max(20px,env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-bottom,0px));border-top:10px solid var(--c,var(--red))}
+.sheet h3{font:400 52px/1 Anton,sans-serif;text-transform:uppercase;margin:0}
+.sheet .es{font-size:18px;margin-top:8px}
+.sheet .es b{color:#c8102e}
+.sheet p{margin:10px 0 0;font-size:16px}
+.sheet .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.sheet .row button{min-height:46px;padding:0 18px;border-radius:24px;font-weight:700;border:1.5px solid #ccc}
+.sheet .row .pri{background:#111;color:#fff;border-color:#111}
+@media(prefers-reduced-motion:no-preference){.sheet.on .box{animation:up .3s cubic-bezier(.2,.9,.25,1.2)}@keyframes up{from{transform:translateY(80px)}}}
+@media(prefers-reduced-motion:reduce){.ticker{overflow-x:auto}.ticker .tr{animation:none}.joker,.joker .flip,.card,.card .in,.sc{transition:none}}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.table{grid-template-columns:minmax(0,1fr)}.side{display:none}}
+@media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}.opt{min-height:56px;flex-direction:row;align-items:center;gap:12px;justify-content:flex-start}.stat{min-width:0;flex:1}}
+</style>
+</head>
+<body>
+
+<section class="view on" id="v-home">
+  <div class="wrap hero">
+    <div class="mast">
+      <h1 class="disp">The <span>Joker</span></h1>
+      <div class="mag">MAGAZINE <i></i> No. 341</div>
+      <div class="date"><b>Monday, December 7, 2026</b> · 3:00 PM Eastern edition · Easy English B2</div>
+      <div class="stats">
+        <div class="stat"><b id="sRead">0/30</b><span>stories read</span><div class="bar"><i id="sBar"></i></div></div>
+        <div class="stat"><b id="sWords">0</b><span>words saved</span></div>
+        <div class="stat"><b>6</b><span>AIs researched today</span></div>
+      </div>
+      <p class="sample">Mock-up with sample stories. Real ones arrive daily at 3:00 PM Georgia time.</p>
+    </div>
+    <div>
+      <div class="jstage" id="jstage">
+        <div class="joker" id="joker" role="button" tabindex="0" aria-label="Flip the Joker card to see the story of the day">
+          <div class="flip">
+            <div class="jf">
+              <svg viewBox="0 0 250 350" aria-hidden="true">
+                <defs>
+                  <pattern id="chk" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#111"/><rect width="8" height="8" fill="#ffd60a"/><rect x="8" y="8" width="8" height="8" fill="#ffd60a"/></pattern>
+                  <linearGradient id="lr" x1="0" x2="1"><stop offset="0" stop-color="#ff4b4b"/><stop offset="1" stop-color="#d81010"/></linearGradient>
+                  <g id="mini"><path d="M0 10 Q-8 -2 -14 -6 Q-4 -4 0 -12 Q4 -4 14 -6 Q8 -2 0 10z" fill="#ff2d2d"/></g>
+                </defs>
+                <rect width="250" height="350" fill="#fff"/>
+                <rect x="10" y="10" width="230" height="330" rx="14" fill="none" stroke="#111" stroke-width="2"/>
+                <text x="22" y="48" font-family="Anton,Impact" font-size="34" fill="#ff2d2d">J</text>
+                <g font-family="Anton,Impact" font-size="15" fill="#111"><text x="25" y="70">J</text><text x="25" y="86">O</text><text x="25" y="102">K</text><text x="25" y="118">E</text><text x="25" y="134">R</text></g>
+                <g transform="rotate(180 125 175)"><text x="22" y="48" font-family="Anton,Impact" font-size="34" fill="#ff2d2d">J</text><g font-family="Anton,Impact" font-size="15" fill="#111"><text x="25" y="70">J</text><text x="25" y="86">O</text><text x="25" y="102">K</text><text x="25" y="118">E</text><text x="25" y="134">R</text></g></g>
+                <circle cx="125" cy="182" r="95" fill="#ffd60a"/>
+                <circle cx="125" cy="182" r="95" fill="none" stroke="#111" stroke-width="3" stroke-dasharray="4 7"/>
+                <path d="M70 168 Q50 110 20 92 Q62 92 92 140z" fill="url(#lr)" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M180 168 Q200 110 230 92 Q188 92 158 140z" fill="url(#lr)" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M88 160 Q100 90 125 58 Q150 90 162 160z" fill="#111" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M100 150 Q110 100 125 75" fill="none" stroke="#fff" stroke-width="3" opacity=".25" stroke-linecap="round"/>
+                <circle cx="20" cy="92" r="11" fill="#ffd60a" stroke="#111" stroke-width="3"/>
+                <circle cx="230" cy="92" r="11" fill="#ffd60a" stroke="#111" stroke-width="3"/>
+                <circle cx="125" cy="56" r="11" fill="#ff2d2d" stroke="#111" stroke-width="3"/>
+                <rect x="66" y="158" width="118" height="22" rx="6" fill="url(#chk)" stroke="#111" stroke-width="3"/>
+                <path d="M78 180 Q78 250 125 262 Q172 250 172 180z" fill="#fff" stroke="#111" stroke-width="3"/>
+                <path d="M96 205 l10 -10 l10 10 l-10 10z" fill="#111"/>
+                <path d="M134 205 l10 -10 l10 10 l-10 10z" fill="#111"/>
+                <path d="M100 228 Q125 252 150 228" fill="none" stroke="#ff2d2d" stroke-width="6" stroke-linecap="round"/>
+                <circle cx="96" cy="230" r="6" fill="#ff2d2d" opacity=".35"/><circle cx="154" cy="230" r="6" fill="#ff2d2d" opacity=".35"/>
+                <path d="M86 262 L125 286 L164 262 L150 300 L125 290 L100 300z" fill="#ff2d2d" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+                <use href="#mini" x="125" y="318"/>
+              </svg>
+              <div class="glare"></div>
+            </div>
+            <div class="jb">
+              <small>JOKER OF THE DAY · picked by the Editor</small>
+              <h2 id="leadH"></h2>
+              <button class="cta" data-go="football" data-at="0" style="align-self:start">Read the story</button>
+              <ol id="top3"></ol>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="hint">Move over the card. Tap it to flip.</p>
+    </div>
+  </div>
+  <div class="ticker" aria-label="Today's headlines"><div class="tr" id="ticker"></div></div>
+  <div class="wrap">
+    <div class="deckhead">
+      <div><h2 class="disp">Today's deck</h2><p>Six sections, six AIs, five stories each. Pick a card.</p></div>
+      <button class="ghost" id="shuffle">Shuffle</button>
+    </div>
+    <div class="fan deal" id="fan"></div>
+  </div>
+</section>
+
+<section class="view" id="v-sec">
+  <div class="wrap">
+    <div class="shead"><button class="back" data-v="home">← Deck</button><div class="count" id="count">1 / 5</div></div>
+    <div class="stitle"><h2 class="disp" id="sName"></h2><div class="ai" id="sAi"></div></div>
+    <div class="table">
+      <div>
+        <div class="stack" id="stack"></div>
+        <div class="ctrl">
+          <button class="rb" id="prev" aria-label="Previous story">←</button>
+          <button class="rb big" id="flipB">Flip card</button>
+          <button class="rb" id="next" aria-label="Next story">→</button>
+        </div>
+        <p class="tip">Swipe the card to move on. Tap it to flip. Tap yellow words to learn them.</p>
+      </div>
+      <aside class="side"><h4>In this section</h4><ol id="list"></ol></aside>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-words">
+  <div class="wrap ph">
+    <h2 class="disp">Your hand</h2>
+    <p>Every yellow word in a story can join your hand. Tap one to see its meaning, Spanish translation and an example.</p>
+    <h3>Saved words</h3><div id="saved"></div>
+    <h3>Words of the day</h3><div class="hand" id="today"></div>
+  </div>
+</section>
+
+<section class="view" id="v-quiz">
+  <div class="wrap ph">
+    <h2 class="disp">Pick a card</h2>
+    <p>Three quick questions about today's stories.</p>
+    <div id="quiz"></div>
+    <div class="score" id="score" aria-live="polite"></div>
+    <button class="ghost" id="reset" style="margin-top:14px">Deal again</button>
+  </div>
+</section>
+
+<nav class="tabs" role="tablist" aria-label="Main">
+  <button class="tab" role="tab" aria-selected="true" data-v="home">Deck</button>
+  <button class="tab" role="tab" aria-selected="false" data-v="words">Words <span class="badge" id="cnt" hidden></span></button>
+  <button class="tab" role="tab" aria-selected="false" data-v="quiz">Quiz</button>
+</nav>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sW">
+  <div class="box" id="sbox">
+    <h3 id="sW"></h3>
+    <div class="es">In Spanish: <b id="sEs"></b></div>
+    <p id="sDef"></p>
+    <p><em id="sEx"></em></p>
+    <div class="row"><button class="pri" id="sSave">Add to my hand</button><button id="sSay">Listen</button><button id="sClose">Close</button></div>
+  </div>
+</div>
+
+<script>
+{
+const ICON={
+design:'<path d="M12 2l8 10-8 10-8-10z"/>',
+football:'<path fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm0 5l-4 3 1.5 4.6h5L16 10z"/>',
+tech:'<path d="M13.5 2L4 14h7l-1.5 8L19 10h-7z"/>',
+sports:'<path d="M12 2C9 6 4 9 4 13.5a4 4 0 0 0 7 2.6L10 21h4l-1-4.9a4 4 0 0 0 7-2.6C20 9 15 6 12 2z"/>',
+science:'<path d="M12 2l2.9 6.9L22 10l-5.5 4.7L18 22l-6-3.7L6 22l1.5-7.3L2 10l7.1-1.1z"/>',
+film:'<path fill-rule="evenodd" d="M3 10h18v11H3zM2.6 4.4L19.8 2l.7 5-17.2 2.4z"/>'};
+const svg=(id,cls="")=>`<svg class="${cls}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${ICON[id]}</svg>`;
+const S=[
+{id:"design",name:"Design & Web",ai:"Llama (Meta) via Groq",c:"#ff3d9a",t:"#120008",stories:[
+{h:"Scroll animations now work with pure CSS",s:"Modern browsers can move elements as you scroll without any JavaScript. This makes websites faster and much easier to [[maintain]].",why:"Less code means smoother sites on cheap phones.",src:"web.dev",url:"https://web.dev"},
+{h:"Bento grids are still the big layout trend",s:"Many product pages show their features in boxes of different sizes, like a Japanese lunch box. Designers say the style is easy to [[scan]] quickly.",why:"A good pattern to try in your own projects.",src:"Codrops",url:"https://tympanus.net/codrops/"},
+{h:"A portfolio website that feels like a video game",s:"A designer built a personal site where you walk a character through rooms to see each project. It won a daily award for its playful [[approach]].",why:"Shows how far creative web design can go.",src:"Awwwards",url:"https://www.awwwards.com"},
+{h:"Variable fonts: one file, many styles",s:"One variable font file can hold thin, bold and everything in between. Pages load fewer files and text can change weight [[smoothly]].",why:"Better typography with better performance.",src:"Smashing Magazine",url:"https://www.smashingmagazine.com"},
+{h:"New tool turns hand sketches into layouts",s:"You draw boxes on paper, take a photo, and the app creates a clean web layout. Early users call it a useful [[shortcut]] for first drafts.",why:"Faster ideas, but the final design is still yours.",src:"Product Hunt",url:"https://www.producthunt.com"}]},
+{id:"football",name:"Football",ai:"Gemini Flash + Google Search",c:"#16c172",t:"#03170c",stories:[
+{h:"The title race gets tighter at the top",s:"Only a few points separate the top teams after the weekend. Every match before Christmas now feels [[crucial]].",why:"December games often decide who leads at New Year.",src:"BBC Football",url:"https://www.bbc.com/sport/football"},
+{h:"Teenager scores on his first-team debut",s:"A 17-year-old academy player came off the bench and scored within ten minutes. The fans gave him a standing [[ovation]].",why:"A name to remember for the future.",src:"ESPN FC",url:"https://www.espn.com/soccer/"},
+{h:"Clubs get ready for the January window",s:"Coaches are making lists of players they want to sign next month. Most clubs need [[reinforcements]] in defence.",why:"Expect many transfer rumours in the coming weeks.",src:"BBC Football",url:"https://www.bbc.com/sport/football"},
+{h:"Champions League: the last matchdays decide everything",s:"Several big teams still need points to reach the next round. A loss this week could leave a famous club [[eliminated]].",why:"High-pressure games with big names involved.",src:"UEFA",url:"https://www.uefa.com"},
+{h:"Liga MX final week is here",s:"The two finalists meet over two legs to decide the champion. Tickets sold out in minutes as [[anticipation]] grows.",why:"The biggest moment of the Mexican season.",src:"Liga MX",url:"https://ligamx.net"}]},
+{id:"tech",name:"Tech Frontier",ai:"DeepSeek via OpenRouter",c:"#3d6bff",t:"#ffffff",stories:[
+{h:"Small AI models now run fully on your phone",s:"New compact models can answer questions with no internet connection. Your data stays on the device, which [[boosts]] privacy.",why:"AI that works offline and costs nothing per use.",src:"Hacker News",url:"https://news.ycombinator.com"},
+{h:"Solid-state batteries move closer to real cars",s:"Carmakers are testing batteries that charge faster and are safer than today's. Mass production is still a few years [[away]].",why:"Could make electric cars cheaper and more practical.",src:"MIT Technology Review",url:"https://www.technologyreview.com"},
+{h:"Quantum computers make fewer mistakes",s:"Researchers showed a new way to correct errors in quantum chips. It is a small but important [[milestone]].",why:"Error correction is the main thing blocking useful quantum computers.",src:"MIT Technology Review",url:"https://www.technologyreview.com"},
+{h:"Smart glasses get brighter, clearer displays",s:"New glasses can show messages and directions in front of your eyes. They look almost like [[ordinary]] glasses.",why:"Phones may share the spotlight with wearables soon.",src:"The Verge",url:"https://www.theverge.com"},
+{h:"Open-source AI keeps catching up",s:"Free models that anyone can download now score close to paid ones on many tests. Companies like the lower cost and the [[flexibility]].",why:"This is why your magazine can run for free.",src:"Hacker News",url:"https://news.ycombinator.com"}]},
+{id:"sports",name:"Sports",ai:"Mistral (free tier)",c:"#ff7a1a",t:"#1a0a00",stories:[
+{h:"NBA: a surprise team leads its conference",s:"A young team that missed the playoffs last year is now in first place. Analysts did not [[expect]] this so early.",why:"A fun story to follow all season.",src:"ESPN",url:"https://www.espn.com/nba/"},
+{h:"NFL playoff race heats up in week 14",s:"With only a few games left, many teams are fighting for the last spots. Every win is now [[essential]].",why:"The most exciting part of the regular season.",src:"ESPN",url:"https://www.espn.com/nfl/"},
+{h:"Baseball winter meetings bring big signings",s:"Teams meet to trade players and sign free agents. One star pitcher is close to a [[record]] contract.",why:"The moves made now shape next season.",src:"ESPN",url:"https://www.espn.com/mlb/"},
+{h:"F1 teams look ahead after the final race",s:"The season is over and teams are already testing parts for next year. Engineers have little time to [[rest]].",why:"Winter work often decides who is fast in March.",src:"Formula 1",url:"https://www.formula1.com"},
+{h:"Tennis stars prepare for the new season",s:"Top players are training in warm places before the Australian Open. Many are working on their [[fitness]].",why:"The first Grand Slam is only weeks away.",src:"BBC Sport",url:"https://www.bbc.com/sport/tennis"}]},
+{id:"science",name:"Science",ai:"Qwen via OpenRouter",c:"#14d0c8",t:"#001a19",stories:[
+{h:"Get ready for the Geminid meteor shower",s:"The Geminids peak around December 13 and 14. On a dark, clear night you may see dozens of shooting stars per hour, so be [[patient]].",why:"One of the best free shows in the sky each year.",src:"NASA",url:"https://www.nasa.gov"},
+{h:"Short walks after meals help your body",s:"A study found that walking for a few minutes after eating lowers blood sugar. You do not need a long [[workout]] to get a benefit.",why:"An easy habit with real health effects.",src:"ScienceDaily",url:"https://www.sciencedaily.com"},
+{h:"New species found in the deep ocean",s:"Scientists using an underwater robot found animals never seen before. The deep sea is still mostly [[unexplored]].",why:"We know the Moon's surface better than our ocean floor.",src:"Nature",url:"https://www.nature.com/news"},
+{h:"Some coral reefs are recovering",s:"Reefs in a few protected areas are growing back after heat damage. Researchers say the [[recovery]] is slow but real.",why:"Good news that shows protection works.",src:"ScienceDaily",url:"https://www.sciencedaily.com"},
+{h:"Sleep helps the brain clean itself",s:"During deep sleep, fluid moves through the brain and removes waste. This may explain why sleep feels so [[refreshing]].",why:"Another strong reason to protect your sleep.",src:"Nature",url:"https://www.nature.com/news"}]},
+{id:"film",name:"Film",ai:"Gemma via OpenRouter",c:"#9a33f0",t:"#ffffff",stories:[
+{h:"Awards season starts this week",s:"The first big nominations are coming soon, and critics are making their [[predictions]].",why:"Now is the time to watch the films everyone will talk about.",src:"Variety",url:"https://variety.com"},
+{h:"A small indie film is the critics' favourite",s:"A low-budget drama about two sisters is getting excellent reviews. Its success is a pleasant [[surprise]].",why:"Great stories don't need huge budgets.",src:"IndieWire",url:"https://www.indiewire.com"},
+{h:"Holiday movies take over streaming",s:"Platforms are releasing many cosy Christmas films this month. Most are light, simple and easy to [[enjoy]].",why:"Easy films are perfect for practising listening.",src:"Variety",url:"https://variety.com"},
+{h:"Big sequel wins the weekend box office",s:"A fantasy sequel earned the most money in cinemas this weekend. Fans loved the visual [[effects]].",why:"Shows what audiences want to see on the big screen.",src:"The Movie Database",url:"https://www.themoviedb.org"},
+{h:"Famous director shares first trailer",s:"The new film is a mystery set on a train. The short trailer already has millions of views and lots of [[speculation]].",why:"One of the most awaited films of next year.",src:"Variety",url:"https://variety.com"}]}
+];
+const D={
+maintain:["to keep something working well over time","mantener","Old code is hard to maintain."],
+scan:["to look at something quickly to find the important parts","echar un vistazo","I scan the news every morning."],
+approach:["a way of doing something","enfoque","She has a creative approach to design."],
+smoothly:["without problems or sudden changes","con fluidez","The meeting went smoothly."],
+shortcut:["a quicker way to do something","atajo","This app is a shortcut for making slides."],
+crucial:["extremely important","crucial, decisivo","Sleep is crucial for learning."],
+ovation:["a long, loud clap from a crowd to show admiration","ovación","The singer got a standing ovation."],
+reinforcements:["extra people added to make a group stronger","refuerzos","The team needs reinforcements in midfield."],
+eliminated:["removed from a competition after losing","eliminado","They were eliminated in the semi-final."],
+anticipation:["excitement about something that will happen soon","expectativa","The anticipation before the concert was huge."],
+boosts:["increases or improves something","aumenta, impulsa","Exercise boosts your energy."],
+away:["at a distance in time or space","falta (tiempo), lejos","Christmas is only two weeks away."],
+milestone:["an important moment in progress","hito","Learning 1,000 words is a big milestone."],
+ordinary:["normal, not special","común, normal","It was an ordinary Tuesday."],
+flexibility:["the ability to change easily","flexibilidad","Working from home gives me flexibility."],
+expect:["to think something will probably happen","esperar, prever","I didn't expect so many people."],
+essential:["completely necessary","esencial","Water is essential for life."],
+record:["the best or highest ever","récord","It was a record year for sales."],
+rest:["to relax or sleep after effort","descansar","You should rest after the game."],
+fitness:["how healthy and strong your body is","condición física","Swimming improves your fitness."],
+patient:["able to wait calmly","paciente","Be patient, the bus is coming."],
+workout:["a session of physical exercise","entrenamiento","I did a 20-minute workout."],
+unexplored:["not yet visited or studied","inexplorado","Much of the forest is unexplored."],
+recovery:["the process of getting better","recuperación","His recovery took three months."],
+refreshing:["making you feel new and full of energy","reparador, refrescante","A cold shower is refreshing."],
+predictions:["statements about what will happen in the future","predicciones","My predictions were all wrong."],
+surprise:["something you did not expect","sorpresa","The party was a surprise."],
+enjoy:["to like doing or watching something","disfrutar","I enjoy cooking on Sundays."],
+effects:["images or sounds made with technology in films","efectos","The special effects were amazing."],
+speculation:["guessing about something without full information","especulación","There is speculation about a new album."]};
+const Q=[
+{q:"When does the Geminid meteor shower peak?",o:["Around December 13 and 14","On New Year's Eve","In early November"],a:0,from:"Science"},
+{q:"What can modern browsers now do without JavaScript?",o:["Run AI models","Move elements as you scroll","Translate pages"],a:1,from:"Design & Web"},
+{q:"What do most football clubs need in January?",o:["A new stadium","More fans","Reinforcements in defence"],a:2,from:"Football"}];
+
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let saved=load("jm-words",[]),read=new Set(load("jm-read",[]));
+let order=S.map((s,i)=>i),sec=0,idx=0,openW=null,answered={};
+const plain=t=>t.replace(/\[\[(.+?)\]\]/g,"$1");
+const mark=t=>t.replace(/\[\[(.+?)\]\]/g,(m,w)=>`<button class="w" data-w="${w.toLowerCase()}">${w}</button>`);
+const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+
+function stats(){
+  $("#sRead").textContent=read.size+"/30";$("#sBar").style.width=(read.size/30*100)+"%";
+  $("#sWords").textContent=saved.length;const b=$("#cnt");b.hidden=!saved.length;b.textContent=saved.length;
+}
+/* home */
+$("#leadH").textContent=S[1].stories[0].h;
+$("#top3").innerHTML=[[2,0],[4,0],[0,0]].map(([si,i],k)=>`<li><button data-go="${S[si].id}" data-at="${i}"><b>${k+1}</b><span>${S[si].stories[i].h}</span></button></li>`).join("");
+const tk=S.flatMap(s=>s.stories.slice(0,2).map(t=>`<span>${s.name}: ${t.h}</span>`)).join("");
+$("#ticker").innerHTML=tk+tk;
+function fan(){
+  const n=order.length,wide=innerWidth>700,spread=wide?Math.min(150,innerWidth/8.5):Math.min(44,innerWidth/9);
+  $("#fan").innerHTML=order.map((si,p)=>{const s=S[si],o=p-(n-1)/2,r=s.stories.filter((t,k)=>read.has(s.id+":"+k)).length;
+    return `<button class="sc" data-go="${s.id}" style="--c:${s.c};--t:${s.t};--i:${p};--x:${o*spread}px;--a:${o*(wide?7:10)}deg;z-index:${p}" aria-label="${s.name}, researched by ${s.ai}">${svg(s.id)}<span class="rd">${r}/5</span><span><b>${s.name}</b><br><small>${s.ai}</small></span></button>`}).join("");
+}
+$("#shuffle").addEventListener("click",()=>{
+  for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+  const f=$("#fan");f.classList.remove("deal");void f.offsetWidth;fan();f.classList.add("deal");
+});
+const jk=$("#joker"),js=$("#jstage");
+js.addEventListener("pointermove",e=>{if(RM||e.pointerType==="touch")return;const r=js.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;jk.style.transform=`rotateY(${x*24}deg) rotateX(${-y*24}deg)`;jk.style.setProperty("--gx",(x+.5)*100+"%");jk.style.setProperty("--gy",(y+.5)*100+"%");$(".glare").style.setProperty("--gx",(x+.5)*100+"%");$(".glare").style.setProperty("--gy",(y+.5)*100+"%")});
+js.addEventListener("pointerleave",()=>{jk.style.transform=""});
+const flipJ=e=>{if(e&&e.target.closest("button"))return;jk.classList.toggle("open")};
+jk.addEventListener("click",flipJ);
+jk.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();jk.classList.toggle("open")}});
+
+/* section */
+function openSec(id,at){
+  sec=S.findIndex(s=>s.id===id);idx=at||0;const s=S[sec];
+  const v=$("#v-sec");v.style.setProperty("--c",s.c);v.style.setProperty("--t",s.t);
+  $("#sName").textContent=s.name;$("#sAi").innerHTML=svg(s.id).replace('<svg','<svg width="18" height="18"')+" Researched by "+s.ai;
+  const pat=`<svg class="pat" width="100%" height="100%"><defs><pattern id="p-${s.id}" width="44" height="44" patternUnits="userSpaceOnUse" patternTransform="rotate(20)"><g transform="translate(10 10)">${'<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">'+ICON[s.id]+'</svg>'}</g></pattern></defs><rect width="100%" height="100%" fill="url(#p-${s.id})"/></svg>`;
+  $("#stack").innerHTML=s.stories.map((t,k)=>`<div class="card" data-k="${k}" style="--cc:${s.c};--ct:${s.t}"><div class="in">
+    <div class="face front"><div class="corner"><b>${k+1}</b>${svg(s.id)}<small>${s.name}</small></div><h3>${t.h}</h3><p>${mark(t.s)}</p><div class="art">${svg(s.id)}</div><div class="foot"><span>Source: ${t.src}</span><span>Tap to flip ${svg(s.id)}</span></div></div>
+    <div class="face backf">${pat}<small>WHY IT MATTERS</small><h4>${t.why}</h4><p>${plain(t.s)}</p><div class="acts"><a class="src" href="${t.url}" target="_blank" rel="noopener">Read the original · ${t.src} ↗</a><button class="lsn" data-say="${k}">Listen in English</button></div></div>
+  </div></div>`).join("")+`<div class="done" id="done" hidden><div class="disp">Section done</div><p>You read all 5 stories.</p><button class="cta" id="nextSec"></button></div>`;
+  $("#list").innerHTML=s.stories.map((t,k)=>`<li><button data-jump="${k}"><b>${k+1}</b><span>${t.h}</span></button></li>`).join("");
+  view("sec");layout();
+}
+function layout(){
+  const s=S[sec];
+  $$("#stack .card").forEach(c=>{const k=+c.dataset.k,d=k-idx;c.classList.remove("drag");
+    if(d<0){c.style.transform=`translateX(-130%) rotate(-24deg)`;c.style.opacity=0;c.style.pointerEvents="none"}
+    else{c.style.transform=`translateY(${d*16}px) scale(${1-d*.05}) rotate(${d? (d%2?2.5:-2.5):0}deg)`;c.style.opacity=d>3?0:1;c.style.pointerEvents=d?"none":"auto"}
+    c.style.zIndex=20-Math.max(d,0)});
+  const dn=$("#done");dn.hidden=idx<5;
+  if(idx>=5){const n=S[(sec+1)%S.length];$("#nextSec").textContent="Next: "+n.name+" →";$("#nextSec").dataset.go=n.id}
+  $("#count").textContent=Math.min(idx+1,5)+" / 5";
+  $$("#list li").forEach((li,k)=>{li.classList.toggle("r",read.has(s.id+":"+k));li.querySelector("button").classList.toggle("cur",k===idx)});
+}
+function markRead(k){read.add(S[sec].id+":"+k);keep("jm-read",[...read]);stats()}
+function fling(dir){
+  if(idx>=5)return;const c=$(`#stack .card[data-k="${idx}"]`);markRead(idx);
+  c.style.transform=`translateX(${dir*140}%) rotate(${dir*28}deg)`;c.style.opacity=0;idx++;
+  setTimeout(layout,RM?0:180);
+}
+function prev(){if(idx>0){idx--;layout()}}
+function flipTop(){const c=$(`#stack .card[data-k="${idx}"]`);if(c){c.classList.toggle("flipped");markRead(idx)}}
+let drag=null;
+$("#stack").addEventListener("pointerdown",e=>{const c=e.target.closest(".card");if(!c||+c.dataset.k!==idx||e.target.closest("a,button"))return;drag={c,x:e.clientX,y:e.clientY,dx:0,moved:false,id:e.pointerId}});
+addEventListener("pointermove",e=>{if(!drag||e.pointerId!==drag.id)return;drag.dx=e.clientX-drag.x;const dy=e.clientY-drag.y;
+  if(!drag.moved&&Math.abs(drag.dx)>8&&Math.abs(drag.dx)>Math.abs(dy)){drag.moved=true;drag.c.classList.add("drag");try{drag.c.setPointerCapture(e.pointerId)}catch(_){}}
+  if(drag.moved)drag.c.style.transform=`translateX(${drag.dx}px) rotate(${drag.dx/14}deg)`});
+addEventListener("pointerup",e=>{if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;d.c.classList.remove("drag");
+  if(!d.moved){flipTop();return}
+  if(Math.abs(d.dx)>90)fling(Math.sign(d.dx));else layout()});
+addEventListener("pointercancel",()=>{if(drag){drag.c.classList.remove("drag");drag=null;layout()}});
+$("#prev").addEventListener("click",prev);
+$("#next").addEventListener("click",()=>fling(1));
+$("#flipB").addEventListener("click",flipTop);
+addEventListener("keydown",e=>{if(e.key==="Escape")closeW();if(!$("#v-sec").classList.contains("on")||openW)return;if(e.key==="ArrowRight")fling(1);if(e.key==="ArrowLeft")prev();if(e.key==="f")flipTop()});
+
+/* words */
+const owner=w=>S.find(s=>s.stories.some(t=>t.s.toLowerCase().includes("[["+w+"]]")))||S[0];
+const wcard=w=>{const d=D[w],s=owner(w);return `<button class="wc" data-w="${w}" style="--c:${s.c}"><b>${w}</b><span>${d[1]} · ${s.name}</span><p>${d[0]}</p></button>`};
+function words(){
+  $("#today").innerHTML=Object.keys(D).map(wcard).join("");
+  $("#saved").innerHTML=saved.length?`<div class="hand">${saved.map(wcard).join("")}</div>`:`<div class="empty">Your hand is empty. Tap a yellow word in any story and press "Add to my hand".</div>`;
+}
+function showW(w){openW=w;const d=D[w];$("#sbox").style.setProperty("--c",owner(w).c);$("#sW").textContent=w;$("#sEs").textContent=d[1];$("#sDef").textContent=d[0];$("#sEx").textContent='"'+d[2]+'"';$("#sSave").textContent=saved.includes(w)?"In your hand ✓":"Add to my hand";$("#sheet").classList.add("on");$("#sClose").focus()}
+function closeW(){$("#sheet").classList.remove("on");openW=null}
+/* quiz */
+function quiz(){
+  $("#quiz").innerHTML=Q.map((x,i)=>`<div class="q"><small>From ${x.from}</small><h4>${x.q}</h4><div class="opts">${x.o.map((o,j)=>{const a=answered[i],cls=a===undefined?"":(j===x.a?"ok":(j===a?"no":""));return `<button class="opt ${cls}" data-q="${i}" data-o="${j}" ${a!==undefined?"disabled":""}><i>${"ABC"[j]}</i>${o}</button>`}).join("")}</div></div>`).join("");
+  const n=Object.keys(answered).length,ok=Object.entries(answered).filter(([i,a])=>Q[i].a===a).length;
+  $("#score").textContent=n===Q.length?(ok===Q.length?"Full house! 3 of 3":`${ok} of 3. Deal again?`):"";
+}
+function view(v){
+  $$(".view").forEach(e=>e.classList.toggle("on",e.id==="v-"+v));
+  $$(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.v===(v==="sec"?"home":v)));
+  if(v==="home"){fan();const f=$("#fan");f.classList.remove("deal");void f.offsetWidth;f.classList.add("deal")}
+  if(v==="words")words();if(v==="quiz")quiz();window.scrollTo(0,0);
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.w){e.stopPropagation();showW(b.dataset.w)}
+  else if(b.dataset.go)openSec(b.dataset.go,+(b.dataset.at||0));
+  else if(b.dataset.jump!==undefined){idx=+b.dataset.jump;layout()}
+  else if(b.dataset.say!==undefined){const t=S[sec].stories[+b.dataset.say];say(t.h+". "+plain(t.s)+" Why it matters: "+t.why)}
+  else if(b.dataset.v)view(b.dataset.v);
+  else if(b.dataset.q!==undefined){answered[+b.dataset.q]=+b.dataset.o;quiz()}
+  else if(b.id==="reset"){answered={};quiz()}
+  else if(b.id==="sSave"&&openW){saved=saved.includes(openW)?saved.filter(x=>x!==openW):[...saved,openW];keep("jm-words",saved);$("#sSave").textContent=saved.includes(openW)?"In your hand ✓":"Add to my hand";stats();if($("#v-words").classList.contains("on"))words()}
+  else if(b.id==="sSay"&&openW)say(openW+". "+D[openW][2]);
+  else if(b.id==="sClose")closeW();
+},true);
+$("#sheet").addEventListener("click",e=>{if(e.target.id==="sheet")closeW()});
+let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{if($("#v-home").classList.contains("on")){$("#fan").classList.remove("deal");fan()}},150)});
+stats();fan();
+}
+</script>
+</body>
+</html>
