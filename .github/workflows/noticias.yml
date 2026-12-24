@@ -1,0 +1,41 @@
+# The Joker Magazine · noticias diarias
+# Corre todos los días a las 3:00 PM (hora de Nueva York / Georgia).
+# Para probarlo a mano: pestaña Actions > "Noticias diarias" > Run workflow.
+name: Noticias diarias
+
+on:
+  schedule:
+    - cron: "0 15 * * *"
+      timezone: "America/New_York"
+  workflow_dispatch:
+
+permissions:
+  contents: write # solo para guardar data/news.json
+
+concurrency:
+  group: noticias
+  cancel-in-progress: false
+
+jobs:
+  noticias:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Redactar las noticias
+        run: python3 scripts/noticias.py
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+
+      - name: Guardar news.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/news.json
+          if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
+          git commit -m "Noticias del $(TZ=America/New_York date +%F)"
+          git pull --rebase
+          git push
