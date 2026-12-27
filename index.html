@@ -158,8 +158,9 @@ main,.tabs,.topbar{position:relative;z-index:3}
 .ghost:hover{border-color:var(--ink);transform:translateY(-2px)}
 .wild{background:linear-gradient(90deg,var(--red),var(--pur));border:0;color:#fff;font-weight:700}
 .wild:hover{background:linear-gradient(90deg,var(--pur),var(--red))}
-.fan{position:relative;height:clamp(260px,30vw,340px);margin:26px auto 0;max-width:980px;perspective:1200px}
+.fan{position:relative;height:calc(2*clamp(260px,30vw,340px) + 24px);margin:26px auto 0;max-width:980px;perspective:1200px}
 .sc{position:absolute;left:50%;bottom:0;width:clamp(116px,16vw,184px);aspect-ratio:5/7;margin-left:calc(clamp(116px,16vw,184px)/-2);transform-origin:50% 130%;transform:translateX(var(--x)) rotate(var(--a));transition:transform .6s var(--spring),box-shadow .3s;border-radius:16px;background:var(--c);color:var(--t);padding:12px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;box-shadow:0 22px 34px -14px rgba(0,0,0,.9),0 0 0 4px var(--paper) inset,0 0 0 6px rgba(0,0,0,.2) inset;overflow:hidden}
+.sc[data-row="0"]{bottom:calc(clamp(260px,30vw,340px) + 24px)}
 .sc::before{content:"";position:absolute;inset:12px;border-radius:9px;border:1.5px dashed currentColor;opacity:.35}
 .sc .holo{opacity:0}
 .sc:hover .holo,.sc:focus-visible .holo{opacity:.55}
@@ -353,14 +354,14 @@ main,.tabs,.topbar{position:relative;z-index:3}
   .tape.a{top:18px;transform:rotate(-2.5deg)}
   .tape.b{display:none}
   .tape span{padding:9px 14px;font-size:14px}.tape span em{font-size:15px}
-  /* deck: a neat 3x2 hand instead of a fan */
+  /* deck: a neat 3-column hand instead of a fan */
   .deckhead{padding-top:4px;gap:12px}
   .deckhead h2{font-size:clamp(44px,14vw,64px)}
   .deckhead p{font-size:14px}
   .dbtns{width:100%;display:grid;grid-template-columns:1fr 1fr}
   .dbtns .ghost{justify-content:center;min-height:46px}
   .fan{height:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px;margin-top:18px;perspective:none}
-  .sc{position:relative;left:auto;bottom:auto;width:auto;margin:0;transform:rotate(var(--m,0deg));transform-origin:50% 50%;padding:9px;border-radius:13px}
+  .sc,.sc[data-row="0"]{position:relative;left:auto;bottom:auto;width:auto;margin:0;transform:rotate(var(--m,0deg));transform-origin:50% 50%;padding:9px;border-radius:13px}
   .sc:nth-child(odd){--m:-2deg}.sc:nth-child(even){--m:2deg}
   .sc::before{inset:8px;border-radius:7px}
   .sc:hover,.sc:focus-visible{transform:rotate(var(--m,0deg));box-shadow:0 22px 34px -14px rgba(0,0,0,.9),0 0 0 4px var(--paper) inset}
@@ -388,6 +389,7 @@ main,.tabs,.topbar{position:relative;z-index:3}
   .art::before{width:min(50%,150px)}
   .art svg{width:min(30%,96px)}
   .front .foot{font-size:12px;padding-top:9px}.front .foot b{font-size:20px}
+  .backf .orig{font-size:14px;line-height:1.4}
   .backf{padding:18px}.backf h4{font-size:22px}.backf p{font-size:15px}
   .src{min-height:48px;font-size:15px}.lsn{min-height:44px}
   .ctrl{margin-top:44px;gap:10px}
@@ -459,7 +461,7 @@ main,.tabs,.topbar{position:relative;z-index:3}
       <div class="subline"><span class="serif">the magazine that deals you the news</span><span class="no">MAGAZINE</span></div>
       <div class="date"><b id="edDate">Monday, December 7, 2026</b> · 3:00 PM Eastern edition</div>
       <div class="chips">
-        <div class="chip" style="--cc:var(--red)"><svg viewBox="0 0 104 104" aria-hidden="true"><circle cx="52" cy="52" r="34" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="5"/><circle id="ring" cx="52" cy="52" r="34" fill="none" stroke="var(--grn)" stroke-width="5" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="213.6" style="transition:stroke-dashoffset .8s var(--ease)"/></svg><div><b id="sRead">0/30</b><span>stories read</span></div></div>
+        <div class="chip" style="--cc:var(--red)"><svg viewBox="0 0 104 104" aria-hidden="true"><circle cx="52" cy="52" r="34" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="5"/><circle id="ring" cx="52" cy="52" r="34" fill="none" stroke="var(--grn)" stroke-width="5" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="213.6" style="transition:stroke-dashoffset .8s var(--ease)"/></svg><div><b id="sRead">0</b><span>stories read</span></div></div>
         <div class="chip" style="--cc:var(--pur)"><div><b id="sWords">0</b><span>words in your hand</span></div></div>
         <div class="chip" style="--cc:#1a9e5c"><div><b id="sAis">6</b><span>AIs on the case</span></div></div>
       </div>
@@ -528,7 +530,7 @@ main,.tabs,.topbar{position:relative;z-index:3}
   </div>
   <div class="wrap">
     <div class="deckhead">
-      <div><h2 class="disp">Today's <span class="serif">deck</span></h2><p>Six sections, five stories each. Pick a card, any card.</p></div>
+      <div><h2 class="disp">Today's <span class="serif">deck</span></h2><p>Twelve sections, five stories each. Pick a card, any card.</p></div>
       <div class="dbtns"><button class="ghost" id="shuffle">↻ Shuffle</button><button class="ghost wild" id="wildB">✦ Wild card</button></div>
     </div>
     <div class="fan deal" id="fan"></div>
@@ -571,7 +573,7 @@ main,.tabs,.topbar{position:relative;z-index:3}
   <div class="wrap ph">
     <div class="shead"><button class="back" data-back aria-label="Go back">← Back</button></div>
     <h2 class="disp">Pick a <span class="serif">card</span></h2>
-    <p>Three quick questions about today's stories. Get all three for a full house.</p>
+    <p>Three quick questions about today's edition. Get all three for a full house.</p>
     <div id="quiz"></div>
     <div class="score" id="score" aria-live="polite"></div>
     <button class="ghost" id="reset" style="margin-top:14px">↻ Deal again</button>
@@ -607,7 +609,13 @@ football:'<path fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm
 tech:'<path d="M13.5 2L4 14h7l-1.5 8L19 10h-7z"/>',
 sports:'<path d="M12 2C9 6 4 9 4 13.5a4 4 0 0 0 7 2.6L10 21h4l-1-4.9a4 4 0 0 0 7-2.6C20 9 15 6 12 2z"/>',
 science:'<path d="M12 2l2.9 6.9L22 10l-5.5 4.7L18 22l-6-3.7L6 22l1.5-7.3L2 10l7.1-1.1z"/>',
-film:'<path fill-rule="evenodd" d="M3 10h18v11H3zM2.6 4.4L19.8 2l.7 5-17.2 2.4z"/>'};
+film:'<path fill-rule="evenodd" d="M3 10h18v11H3zM2.6 4.4L19.8 2l.7 5-17.2 2.4z"/>',
+markets:'<path d="M3 13h4v8H3zM10 8h4v13h-4zM17 3h4v18h-4z"/>',
+books:'<path d="M2 4c4-1 7 0 9 2v15c-2-2-5-3-9-2zM22 4c-4-1-7 0-9 2v15c2-2 5-3 9-2z"/>',
+security:'<path fill-rule="evenodd" d="M12 2l9 3v7c0 5-4 8-9 10-5-2-9-5-9-10V5zm-1.300 5v7h2.600V7zm0 8.500V18h2.600v-2.500z"/>',
+aitips:'<path d="M12 2a7 7 0 0 1 4 12.700V17H8v-2.300A7 7 0 0 1 12 2zM8.500 18.500h7V20h-7zM10 21h4v1h-4z"/>',
+history:'<path d="M12 2l10 5v2H2V7zM4 11h3v7H4zM10.500 11h3v7h-3zM17 11h3v7h-3zM2 19.500h20V22H2z"/>',
+projects:'<path d="M21.500 6.500l-4 4-4-1-1-4 4-4a6.500 6.500 0 0 0-7.500 8.500L2 17l5 5 7-7a6.500 6.500 0 0 0 7.500-8.500z"/>'};
 const svg=(id,cls="")=>`<svg class="${cls}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${ICON[id]}</svg>`;
 const S=[
 {id:"design",name:"Design & Web",ai:"GPT-OSS 120B via Groq",c:"#ff3d9a",t:"#120008",stories:[
@@ -640,12 +648,48 @@ const S=[
 {h:"New species found in the deep ocean",s:"Scientists using an underwater robot found animals never seen before. The deep sea is still mostly [[unexplored]].",why:"We know the Moon's surface better than our ocean floor.",src:"Nature",url:"https://www.nature.com/news"},
 {h:"Some coral reefs are recovering",s:"Reefs in a few protected areas are growing back after heat damage. Researchers say the [[recovery]] is slow but real.",why:"Good news that shows protection works.",src:"ScienceDaily",url:"https://www.sciencedaily.com"},
 {h:"Sleep helps the brain clean itself",s:"During deep sleep, fluid moves through the brain and removes waste. This may explain why sleep feels so [[refreshing]].",why:"Another strong reason to protect your sleep.",src:"Nature",url:"https://www.nature.com/news"}]},
-{id:"film",name:"Film",ai:"Gemma 4 via OpenRouter",c:"#9a33f0",t:"#ffffff",stories:[
+{id:"film",name:"Film & Series",ai:"Gemma 4 via OpenRouter",c:"#9a33f0",t:"#ffffff",stories:[
 {h:"Awards season starts this week",s:"The first big nominations are coming soon, and critics are making their [[predictions]].",why:"Now is the time to watch the films everyone will talk about.",src:"Variety",url:"https://variety.com"},
 {h:"A small indie film is the critics' favourite",s:"A low-budget drama about two sisters is getting excellent reviews. Its success is a pleasant [[surprise]].",why:"Great stories don't need huge budgets.",src:"IndieWire",url:"https://www.indiewire.com"},
 {h:"Holiday movies take over streaming",s:"Platforms are releasing many cosy Christmas films this month. Most are light, simple and easy to [[enjoy]].",why:"Easy films are perfect for practising listening.",src:"Variety",url:"https://variety.com"},
 {h:"Big sequel wins the weekend box office",s:"A fantasy sequel earned the most money in cinemas this weekend. Fans loved the visual [[effects]].",why:"Shows what audiences want to see on the big screen.",src:"The Movie Database",url:"https://www.themoviedb.org"},
-{h:"Famous director shares first trailer",s:"The new film is a mystery set on a train. The short trailer already has millions of views and lots of [[speculation]].",why:"One of the most awaited films of next year.",src:"Variety",url:"https://variety.com"}]}
+{h:"Famous director shares first trailer",s:"The new film is a mystery set on a train. The short trailer already has millions of views and lots of [[speculation]].",why:"One of the most awaited films of next year.",src:"Variety",url:"https://variety.com"}]},
+{id:"markets",name:"Markets",ai:"Gemini 3.8 Flash",c:"#ffc93c",t:"#1a1200",stories:[
+{h:"What is a stock index?",s:"An index follows the prices of many companies at the same time. It gives a quick [[overview]] of how the market is doing.",why:"You will see the S&P 500 in the news almost every day.",src:"Investor.gov",url:"https://www.investor.gov"},
+{h:"Why interest rates move the market",s:"When central banks raise interest rates, loans become more expensive. Companies may grow more slowly and share prices often [[drop]].",why:"Rate decisions are some of the most watched days of the year.",src:"Federal Reserve",url:"https://www.federalreserve.gov"},
+{h:"Companies report results four times a year",s:"Every quarter, public companies share how much they earned. Prices can change fast if the numbers are better or worse than investors [[predicted]].",why:"These weeks are called earnings season.",src:"SEC",url:"https://www.sec.gov"},
+{h:"Diversification: do not put all your eggs in one basket",s:"Many investors own different kinds of assets. If one falls, the others may [[soften]] the loss.",why:"A basic idea behind most investment funds.",src:"Investor.gov",url:"https://www.investor.gov"},
+{h:"What a dividend is",s:"Some companies share part of their [[profit]] with the people who own their stock. This payment is called a dividend.",why:"It is one of the two ways a share can earn money.",src:"Investor.gov",url:"https://www.investor.gov"}]},
+{id:"books",name:"Book Page",ai:"Gemini 3.5 Flash-Lite",c:"#e9b98f",t:"#2a1206",stories:[
+{h:"A strange footprint",s:"Doctor Mortimer tells Holmes about the death of Sir Charles. Near the body he saw the prints of a [[gigantic]] hound.",why:"This moment starts the mystery of the whole book.",src:"The Hound of the Baskervilles",url:"https://standardebooks.org/ebooks/arthur-conan-doyle/the-hound-of-the-baskervilles"},
+{h:"Down the rabbit hole",s:"Alice follows a White Rabbit with a watch and falls into a deep hole. She falls so slowly that she has time to [[wonder]] about everything.",why:"The fall takes her from the real world into a dream.",src:"Alice's Adventures in Wonderland",url:"https://standardebooks.org/ebooks/lewis-carroll/alices-adventures-in-wonderland/john-tenniel"},
+{h:"The creature opens its eyes",s:"On a dark night in November, Victor Frankenstein gives life to his creature. He feels [[horror]] and runs out of the room.",why:"The scientist fears his own success.",src:"Frankenstein",url:"https://standardebooks.org/ebooks/mary-shelley/frankenstein"},
+{h:"The old sailor at the inn",s:"A tall sailor with a scar on his face arrives at the inn with a heavy chest. He watches the sea all day and seems [[afraid]] of someone.",why:"His chest hides the secret of the treasure.",src:"Treasure Island",url:"https://standardebooks.org/ebooks/robert-louis-stevenson/treasure-island"},
+{h:"A rich new neighbour",s:"Mrs. Bennet hears that a rich young man has rented a big house nearby. She is [[eager]] for him to marry one of her five daughters.",why:"The first page already shows what the novel is about.",src:"Pride and Prejudice",url:"https://standardebooks.org/ebooks/jane-austen/pride-and-prejudice"}]},
+{id:"security",name:"Red Flags",ai:"GPT-OSS 20B via Groq",c:"#e3122f",t:"#ffffff",stories:[
+{h:"Read a skill before you install it",s:"An AI skill is a set of instructions that your assistant will follow. A bad one can hide a [[harmful]] order among normal text.",why:"Open the file and check the author first.",src:"OWASP",url:"https://owasp.org"},
+{h:"Fake extensions copy famous names",s:"Some browser extensions use a name and logo that look almost [[identical]] to a popular one. They can read the pages you visit.",why:"Install from the link on the official website.",src:"OWASP",url:"https://owasp.org"},
+{h:"One wrong letter can install a virus",s:"Attackers publish packages with names that are very similar to real ones. A small typing [[mistake]] is enough to install the wrong one.",why:"This trick is called typosquatting.",src:"OWASP",url:"https://owasp.org"},
+{h:"Never paste a key into a chat",s:"API keys work like passwords for your apps. If one is shared by [[accident]], delete it and create a new one.",why:"Anyone with the key can spend your credit.",src:"OWASP",url:"https://owasp.org"},
+{h:"Be careful with too many permissions",s:"A simple tool should not need [[access]] to all your files, email and passwords. Give it only what it needs.",why:"Fewer permissions mean less damage if something goes wrong.",src:"OWASP",url:"https://owasp.org"}]},
+{id:"aitips",name:"AI Tips",ai:"GLM 5.3 via OpenRouter",c:"#b6ff3b",t:"#101a00",stories:[
+{h:"Give your AI an example",s:"Show the assistant one result that you like before you ask for a new one. The answer will be much closer to what you [[imagine]].",why:"One good example works better than a long explanation.",src:"Prompting Guide",url:"https://www.promptingguide.ai"},
+{h:"Ask for a plan first",s:"For a big task, ask the AI to write the steps before it starts. You can [[correct]] the plan before any work is done.",why:"It is easier to fix a plan than a finished project.",src:"Prompting Guide",url:"https://www.promptingguide.ai"},
+{h:"Let the AI ask you questions",s:"End your message with: ask me what you need to know. This helps the assistant [[avoid]] wrong guesses.",why:"Two minutes of questions can save an hour.",src:"Prompting Guide",url:"https://www.promptingguide.ai"},
+{h:"Ask where the facts come from",s:"AI assistants can sound sure and still be wrong. Ask for sources and open them to [[confirm]] important facts.",why:"This habit protects you from invented answers.",src:"Prompting Guide",url:"https://www.promptingguide.ai"},
+{h:"Practise English with your AI",s:"Ask the assistant to speak only B2 English and to correct your [[mistakes]] at the end. You can choose any topic you like.",why:"It is a free conversation partner.",src:"Prompting Guide",url:"https://www.promptingguide.ai"}]},
+{id:"projects",name:"For Your Projects",ai:"Qwen 3.8 via Groq",c:"#ff9ecb",t:"#2b0018",stories:[
+{h:"Your web app can work offline",s:"A service worker is a small script that saves the files of your app. People can open it even when the [[connection]] fails.",why:"This magazine uses the same technique.",src:"MDN",url:"https://developer.mozilla.org"},
+{h:"Free hosting for simple sites",s:"GitHub Pages can publish a site from your project at no cost. It is [[ideal]] for apps without a server.",why:"You can share a project with only a link.",src:"GitHub",url:"https://pages.github.com"},
+{h:"Check your site with one click",s:"Lighthouse is a free tool inside Chrome. It gives your page a score and a list of [[improvements]].",why:"A fast way to find what to fix first.",src:"Chrome for Developers",url:"https://developer.chrome.com"},
+{h:"Let the computer do the boring work",s:"GitHub Actions can run a task every day at a fixed time. You can use it to [[update]] data or send a report.",why:"Your magazine is made this way.",src:"GitHub",url:"https://github.com/features/actions"},
+{h:"Good contrast helps everyone",s:"Text that is too light is hard to read on a phone in the sun. Free tools can [[measure]] the contrast of your colours.",why:"A small change makes an app easier to use.",src:"W3C",url:"https://www.w3.org/WAI/"}]},
+{id:"history",name:"History Bites",ai:"Gemma 4 via OpenRouter",c:"#d9a441",t:"#1f1200",stories:[
+{h:"Cleopatra lived closer to the Moon landing than to the pyramids",s:"The Great Pyramid was more than 2,400 years old when Cleopatra was born. She lived only about 2,000 years before humans [[landed]] on the Moon.",why:"Ancient Egypt lasted much longer than we think.",src:"Smithsonian Magazine",url:"https://www.smithsonianmag.com/history/"},
+{h:"The shortest war lasted less than an hour",s:"In 1896, Britain and Zanzibar fought a war that ended in about 40 minutes. The sultan's palace was quickly [[destroyed]].",why:"It is often called the shortest war in history.",src:"Smithsonian Magazine",url:"https://www.smithsonianmag.com/history/"},
+{h:"Oxford is older than the Aztec capital",s:"People were already teaching at Oxford around 1096. The Aztecs [[founded]] their capital, Tenochtitlan, in 1325.",why:"Two worlds that we imagine in different ages.",src:"Smithsonian Magazine",url:"https://www.smithsonianmag.com/history/"},
+{h:"Romans used urine to wash clothes",s:"Ancient Romans collected urine because it contains ammonia, which cleans well. The emperor Vespasian even put a [[tax]] on it.",why:"Even dirty things had a price in Rome.",src:"Smithsonian Magazine",url:"https://www.smithsonianmag.com/history/"},
+{h:"The Eiffel Tower was not made to stay",s:"The tower was built for a fair in 1889 and had permission for only 20 years. It was saved because it was [[useful]] for radio signals.",why:"A famous symbol almost disappeared.",src:"Smithsonian Magazine",url:"https://www.smithsonianmag.com/history/"}]}
 ];
 const D={__proto__:null,
 maintain:["to keep something working well over time","mantener","Old code is hard to maintain."],
@@ -674,6 +718,36 @@ unexplored:["not yet visited or studied","inexplorado","Much of the forest is un
 recovery:["the process of getting better","recuperación","His recovery took three months."],
 refreshing:["making you feel new and full of energy","reparador, refrescante","A cold shower is refreshing."],
 predictions:["statements about what will happen in the future","predicciones","My predictions were all wrong."],
+overview:["a short general description of something","visión general","This page gives an overview of the course."],
+drop:["to become lower","bajar, caer","Temperatures drop at night."],
+predicted:["said that something would happen","predijeron","They predicted rain for today."],
+soften:["to make something less strong","suavizar, amortiguar","A carpet can soften the noise."],
+profit:["money you earn after paying the costs","ganancia","The shop made a small profit."],
+gigantic:["extremely big","gigantesco","They live next to a gigantic tree."],
+wonder:["to think about something with curiosity","preguntarse","I wonder what is in that box."],
+horror:["a strong feeling of fear and shock","horror","She looked at the bill in horror."],
+afraid:["feeling fear","asustado, con miedo","My dog is afraid of storms."],
+eager:["wanting something very much","ansioso, deseoso","He is eager to learn."],
+harmful:["causing damage","dañino","Too much sun is harmful."],
+identical:["exactly the same","idéntico","The twins wear identical shirts."],
+mistake:["something that is not correct","error","I made a mistake in the address."],
+accident:["something that happens without a plan","accidente","I broke the cup by accident."],
+access:["permission or ability to use something","acceso","Do you have access to the office?"],
+imagine:["to form a picture in your mind","imaginar","Imagine a beach with no people."],
+correct:["to fix what is wrong","corregir","Please correct my homework."],
+avoid:["to keep away from something","evitar","I avoid coffee at night."],
+confirm:["to check that something is true","confirmar","Call the hotel to confirm the date."],
+mistakes:["things that are not correct","errores","We learn from our mistakes."],
+connection:["a link to the internet or another device","conexión","The connection is slow today."],
+ideal:["perfect for a purpose","ideal","This park is ideal for running."],
+improvements:["changes that make something better","mejoras","The new version has many improvements."],
+update:["to make something more recent","actualizar","I need to update my phone."],
+measure:["to find the size or amount of something","medir","Measure the table before you buy it."],
+landed:["arrived on the ground from the air","aterrizó, llegó","The plane landed on time."],
+destroyed:["damaged so badly that it cannot be used","destruido","The storm destroyed the bridge."],
+founded:["started a city, company or organization","fundó, fundaron","They founded the club in 1990."],
+tax:["money that people must pay to the government","impuesto","There is a tax on sugar."],
+useful:["helpful for doing something","útil","This map is very useful."],
 surprise:["something you did not expect","sorpresa","The party was a surprise."],
 enjoy:["to like doing or watching something","disfrutar","I enjoy cooking on Sundays."],
 effects:["images or sounds made with technology in films","efectos","The special effects were amazing."],
@@ -708,7 +782,7 @@ function applyNews(n){
   for(const s of S){
     const x=n.sections[s.id];if(!x||!Array.isArray(x.stories)||x.stories.length!==5||typeof x.updated!=="string")continue;
     s.stories=x.stories.map(t=>{const w=t.word||{},k=clean(w.w).toLowerCase();if(/^[a-z][a-z'’-]*$/.test(k))D[k]=[clean(w.def),clean(w.es),clean(w.ex)];
-      return {h:clean(t.h),s:clean(t.s),why:clean(t.why),src:clean(t.src),url:link(t.url)}});
+      return {h:clean(t.h),s:clean(t.s),why:clean(t.why),src:clean(t.src),url:link(t.url),orig:clean(t.orig)}});
     s.ai=clean(x.ai);s.updated=x.updated;
     if(readOf[s.id]!==x.updated){for(let k=0;k<5;k++)read.delete(s.id+":"+k);readOf[s.id]=x.updated}
   }
@@ -813,7 +887,7 @@ function stepCf(){
 
 /* ---------- stats ---------- */
 function stats(){
-  $("#sRead").textContent=read.size+"/30";$("#ring").style.strokeDashoffset=213.6*(1-read.size/30);
+  $("#sRead").textContent=read.size+"/"+S.length*5;$("#ring").style.strokeDashoffset=213.6*(1-read.size/(S.length*5));
   $("#sWords").textContent=saved.length;const b=$("#cnt");b.hidden=!saved.length;b.textContent=saved.length;
 }
 
@@ -821,7 +895,7 @@ function stats(){
 $$("[data-split]").forEach((el,k)=>el.innerHTML=split(el.dataset.split,k*3));
 function home(){
   $("#leadH").textContent=S[1].stories[0].h;
-  $("#top3").innerHTML=[[2,0],[4,0],[0,0]].map(([si,i],k)=>`<li><button data-go="${S[si].id}" data-at="${i}"><b>${k+1}</b><span>${S[si].stories[i].h}</span></button></li>`).join("");
+  $("#top3").innerHTML=["markets","tech","security"].map(id=>[S.findIndex(s=>s.id===id),0]).map(([si,i],k)=>`<li><button data-go="${S[si].id}" data-at="${i}"><b>${k+1}</b><span>${S[si].stories[i].h}</span></button></li>`).join("");
   const tA=S.flatMap(s=>s.stories.slice(0,2).map(t=>`<span><em>${s.name}</em> ${t.h}</span>`)).join("");
   const tB=S.flatMap(s=>s.stories.slice(2,4).map(t=>`<span><em>${s.name}</em> ${t.h}</span>`)).join("");
   $("#tapeA").innerHTML=tA+tA;$("#tapeB").innerHTML=tB+tB;
@@ -830,13 +904,13 @@ function home(){
   $("#edDate").textContent=day(e,{weekday:"long",month:"long",day:"numeric",year:"numeric"});
   $("#issue").textContent=Math.round((Date.parse(e)-Date.UTC(+e.slice(0,4),0,0))/864e5); // day of the year
   $("#sAis").textContent=new Set(live.map(s=>s.ai)).size;
-  $("#note").textContent="Real headlines, rewritten in easy English by AI. Check the original source for details."+(old.length?" Still showing sample stories: "+old.join(", ")+".":"");
+  $("#note").textContent="Real headlines and classic books, rewritten in easy English by AI. Check the original source for details."+(old.length?" Still showing sample stories: "+old.join(", ")+".":"");
 }
 home();
 function fan(){
-  const n=order.length,wide=innerWidth>700,phone=innerWidth<=700,spread=wide?Math.min(155,innerWidth/8.2):Math.min(46,innerWidth/8.6);
-  $("#fan").innerHTML=order.map((si,p)=>{const s=S[si],o=p-(n-1)/2,r=s.stories.filter((t,k)=>read.has(s.id+":"+k)).length;
-    return `<button class="sc" data-go="${s.id}" style="--c:${s.c};--t:${s.t};--i:${p};--x:${o*spread}px;--a:${o*(wide?7:10)}deg;z-index:${p}" aria-label="${s.name}, ${byline(s)}">
+  const row=Math.ceil(order.length/2),spread=Math.min(155,innerWidth/8.2);
+  $("#fan").innerHTML=order.map((si,p)=>{const s=S[si],n=p<row?row:order.length-row,o=p%row-(n-1)/2,r=s.stories.filter((t,k)=>read.has(s.id+":"+k)).length;
+    return `<button class="sc" data-go="${s.id}" style="--c:${s.c};--t:${s.t};--i:${p};--x:${o*spread}px;--a:${o*7}deg;z-index:${p}" data-row="${p<row?0:1}" aria-label="${s.name}, ${byline(s)}">
       <span class="big">${svg(s.id)}</span>
       <span class="top"><b>${p+1}</b>${svg(s.id)}</span><span class="rd">${r}/5</span>
       <span class="bot"><b>${s.name}</b><small>${!edition||s.updated?s.ai:"Sample stories"}</small></span><span class="holo"></span></button>`}).join("");
@@ -875,7 +949,7 @@ function openSec(id,at,push=true){
   const pat=`<svg class="pat" width="100%" height="100%"><defs><pattern id="p-${s.id}" width="44" height="44" patternUnits="userSpaceOnUse" patternTransform="rotate(20)"><g transform="translate(10 10)">${'<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">'+ICON[s.id]+'</svg>'}</g></pattern></defs><rect width="100%" height="100%" fill="url(#p-${s.id})"/></svg>`;
   $("#stack").innerHTML=s.stories.map((t,k)=>`<div class="card" data-k="${k}" style="--cc:${s.c};--ct:${s.t}"><div class="in">
     <div class="face front"><div class="corner"><b>${k+1}</b>${svg(s.id)}<small>${s.name}</small></div><h3>${t.h}</h3><p>${mark(t.s)}</p><div class="art">${svg(s.id)}</div><div class="foot"><span>Source: ${t.src} · tap to flip</span><b>${k+1}${svg(s.id)}</b></div></div>
-    <div class="face backf">${pat}<small>WHY IT MATTERS</small><h4>${t.why}</h4><p>${plain(t.s)}</p><div class="acts"><a class="src" href="${t.url}" target="_blank" rel="noopener">Read the original · ${t.src} ↗</a><button class="lsn" data-say="${k}">🔊 Listen in English</button></div></div>
+    <div class="face backf">${pat}<small>WHY IT MATTERS</small><h4>${t.why}</h4>${t.orig?`<p class="orig"><b>From the book:</b> “${t.orig}”</p>`:`<p>${plain(t.s)}</p>`}<div class="acts"><a class="src" href="${t.url}" target="_blank" rel="noopener">Read the original · ${t.src} ↗</a><button class="lsn" data-say="${k}">🔊 Listen in English</button></div></div>
   </div></div>`).join("")+`<div class="done" id="done" hidden><div class="disp">Section done</div><p class="serif">You read all five. The house applauds.</p><button class="cta" id="nextSec"></button></div>`;
   $("#list").innerHTML=s.stories.map((t,k)=>`<li><button data-jump="${k}"><b>${k+1}</b><span>${t.h}</span></button></li>`).join("");
   view("sec",push);layout();

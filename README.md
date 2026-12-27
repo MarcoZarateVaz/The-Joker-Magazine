@@ -5,7 +5,7 @@ La revista que te reparte las noticias como cartas. Noticias diarias en inglés 
 **Ver en vivo:** https://marcozaratevaz.github.io/The-Joker-Magazine/
 
 ## v0.4 · Noticias diarias con IA
-Todos los días a las 3:00 PM (hora de Nueva York), GitHub Actions ejecuta `scripts/noticias.py`: lee titulares reales, unas IAs gratuitas los reescriben en inglés B2 y el resultado se guarda en `data/news.json`. La app lo lee sola. Si una sección falla, conserva sus noticias anteriores.
+Todos los días a las 3:00 PM (hora de Nueva York), GitHub Actions ejecuta `scripts/noticias.py`: lee titulares reales (y párrafos de un libro clásico de dominio público), unas IAs gratuitas los reescriben en inglés B2 y el resultado se guarda en `data/news.json`. La app lo lee sola. Si una sección falla, conserva sus noticias anteriores.
 
 **Configurarlo (una sola vez)**
 1. Crea las claves gratis en [Google AI Studio](https://aistudio.google.com/apikey), [Groq](https://console.groq.com/keys) y [OpenRouter](https://openrouter.ai/keys).
