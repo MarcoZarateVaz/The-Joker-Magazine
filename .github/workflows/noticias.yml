@@ -1,11 +1,12 @@
 # The Joker Magazine · noticias diarias
-# Corre todos los días a las 3:00 PM (hora de Nueva York / Georgia).
+# Corre todos los días hacia las 3:00 PM (hora de Nueva York / Georgia). Se pide a las 2:43
+# porque GitHub retrasa las tareas, sobre todo las programadas a la hora en punto.
 # Para probarlo a mano: pestaña Actions > "Noticias diarias" > Run workflow.
 name: Noticias diarias
 
 on:
   schedule:
-    - cron: "0 15 * * *"
+    - cron: "43 14 * * *"
       timezone: "America/New_York"
   workflow_dispatch:
 
